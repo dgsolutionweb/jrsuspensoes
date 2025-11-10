@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR SUSPENSÕES </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .carousel-container { position: relative; overflow: hidden; border-radius: 0.75rem; }
+        .carousel-track { display: flex; transition: transform 0.5s ease; }
+        .carousel-slide { min-width: 100%; height: 200px; }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: contain; background-color: rgba(0, 0, 0, 0.1); }
+        .carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .carousel-nav:hover { background: rgba(0, 0, 0, 0.8); transform: translateY(-50%) scale(1.1); }
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+        .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+        .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: all 0.3s ease; }
+        .carousel-dot.active { background: white; transform: scale(1.2); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="relative w-full max-w-sm bg-gradient-to-br from-red-500 to-red-600 rounded-xl shadow-xl p-6 text-white transform transition-all duration-300 overflow-hidden"
+         style="opacity: 1">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('images/background.jpg'); background-size: cover; background-position: center; border-radius: inherit; z-index: -1; filter: blur(8px);"></div>
+        
+        <div class="relative z-10 text-center space-y-4">
+            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full mx-auto flex items-center justify-center overflow-hidden">
+                <img src="images/logo.png" class="w-full h-full object-cover rounded-full" alt="Logo">
+            </div>
+            
+            <div>
+                <h3 class="text-xl font-bold">JR SUSPENSÕES </h3>
+                <p class="text-blue-100 text-sm">Especializado em suspensão e preparações</p>
+                <p class="text-blue-100 text-xs mt-1">automotivas</p>
+            </div>
+            
+            <div class="flex justify-center space-x-3 pt-2">
+                <a href="https://wa.me/5517988334455" target="_blank" class="w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 no-underline text-white"><i class="fab fa-whatsapp text-xl"></i></a><a href="https://instagram.com/jrsuspensoes_" target="_blank" class="w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 no-underline text-white"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+            
+            
+            <div class="pt-3">
+                <a href="#" onclick="generateVCard(); return false;" class="block w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 no-underline text-white text-center">
+                    <i class="fas fa-address-book mr-2"></i>
+                     Salvar Contato
+                </a>
+            </div>
+        
+            
+            <div class="space-y-2">
+                <a href="tel:5517988334455" class="block w-full bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg px-4 py-2 text-sm transition-all duration-200 backdrop-blur-sm no-underline text-white"><i class="fas fa-phone mr-2"></i>Ligar</a><a href="https://maps.app.goo.gl/Evu4aKnkfz1mvqmCA" target="_blank" class="block w-full bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg px-4 py-2 text-sm transition-all duration-200 backdrop-blur-sm no-underline text-white"><i class="fas fa-map-marker-alt mr-2"></i>Ver Localização</a>
+            </div>
+            
+            
+            <div class="carousel-container mt-4">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                            <img src="images/gallery-1.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div><div class="carousel-slide">
+                            <img src="images/gallery-2.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div><div class="carousel-slide">
+                            <img src="images/gallery-3.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div><div class="carousel-slide">
+                            <img src="images/gallery-4.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div><div class="carousel-slide">
+                            <img src="images/gallery-5.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div><div class="carousel-slide">
+                            <img src="images/gallery-6.jpg" alt="Foto da galeria" style="object-fit: contain; background-color: rgba(0, 0, 0, 0.1);">
+                        </div>
+                </div>
+                <button class="carousel-nav carousel-prev" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav carousel-next" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="carousel-dots">
+                    <div class="carousel-dot active" onclick="goToSlide(0)"></div><div class="carousel-dot " onclick="goToSlide(1)"></div><div class="carousel-dot " onclick="goToSlide(2)"></div><div class="carousel-dot " onclick="goToSlide(3)"></div><div class="carousel-dot " onclick="goToSlide(4)"></div><div class="carousel-dot " onclick="goToSlide(5)"></div>
+                </div>
+            </div>
+        
+            
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            updateCarousel();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+        
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            if (track) {
+                const translateX = -currentSlide * 100;
+                track.style.transform = `translateX(${translateX}%)`;
+                
+                document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+        }
+        
+        // Função para copiar chave PIX
+        function copyPixKey() {
+            const pixKey = '';
+            const pixName = 'JR SUSPENSÕES ';
+            
+            if (!pixKey) {
+                alert('Chave PIX não configurada');
+                return;
+            }
+            
+            const pixInfo = `PIX: ${pixKey}
+Nome: ${pixName}`;
+            
+            navigator.clipboard.writeText(pixKey).then(() => {
+                showNotification('Chave PIX copiada!');
+            }).catch(() => {
+                // Fallback para navegadores mais antigos
+                const textArea = document.createElement('textarea');
+                textArea.value = pixKey;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('Chave PIX copiada!');
+            });
+        }
+        
+        // Função para copiar dados do WiFi
+        function copyWifiInfo() {
+            const wifiName = '';
+            const wifiPassword = '';
+            
+            if (!wifiName || !wifiPassword) {
+                alert('Dados do WiFi não configurados');
+                return;
+            }
+            
+            navigator.clipboard.writeText(wifiPassword).then(() => {
+                showNotification('Senha do WiFi copiada!');
+            }).catch(() => {
+                // Fallback para navegadores mais antigos
+                const textArea = document.createElement('textarea');
+                textArea.value = wifiPassword;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('Senha do WiFi copiada!');
+            });
+        }
+        
+        // Função para mostrar notificação simples
+        function showNotification(message) {
+            // Criar notificação
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 transform transition-all duration-300';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Função para gerar vCard
+        function generateVCard() {
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${cardData.fullName || ''}
+ORG:${cardData.company || ''}
+TITLE:${cardData.position || ''}
+TEL:${cardData.phone || ''}
+EMAIL:${cardData.email || ''}
+URL:${cardData.website || ''}
+END:VCARD`;
+            
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${cardData.fullName || 'contato'}.vcf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Dados do cartão
+        const cardData = {
+            fullName: 'JR SUSPENSÕES ',
+            company: 'automotivas',
+            position: 'Especializado em suspensão e preparações',
+            phone: '5517988334455',
+            email: '',
+            website: '',
+            pixKey: '',
+            pixCity: '',
+            wifiName: '',
+            wifiPassword: '',
+            wifiSecurity: 'WPA'
+        };
+    </script>
+</body>
+</html>
